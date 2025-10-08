@@ -1,16 +1,14 @@
-﻿using BooksManagementAPI.Model;
+﻿using BooksManagementAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BooksManagementAPI.Data
 {
     public class ApplicationDbContext : DbContext
     {
-        public ApplicationDbContext(DbContextOptions options) : base(options)
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
 
         }
-
-        public DbSet<Books> AllBooks  { get; set; }
-
+        public DbSet<Book> Books { get; set; }
     }
 }
